@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Davina Birthday 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:         #fdf6f9;
+    --bg-mid:     #fff0f5;
+    --bg-soft:    #fce8ef;
+    --pink-deep:  #d45c7c;
+    --pink-mid:   #e8839b;
+    --pink-light: #f4b8c9;
+    --pink-blush: #fde8ef;
+    --rose:       #c9446a;
+    --gold:       #c9956a;
+    --gold-light: #e8c9a8;
+    --text-dark:  #3a1a26;
+    --text-mid:   #7a4558;
+    --text-soft:  #b07a90;
+    --white:      #ffffff;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Lato', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── FLOATING PETALS ── */
+  #particles { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .petal { position:absolute; opacity:0; animation:falling linear infinite; border-radius:50% 0 50% 0; }
+  @keyframes falling {
+    0%   { transform:translateY(-30px) rotate(0deg) scale(1); opacity:0; }
+    8%   { opacity:.55; }
+    92%  { opacity:.22; }
+    100% { transform:translateY(110vh) rotate(600deg) scale(.5); opacity:0; }
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:100px 24px 130px;
+    overflow:hidden;
+    z-index:1;
+    background:
+      radial-gradient(ellipse 110% 60% at 50% -10%, #fde8ef 0%, transparent 65%),
+      radial-gradient(ellipse 55% 45% at 5% 90%, #fce0ea 0%, transparent 60%),
+      radial-gradient(ellipse 55% 45% at 95% 90%, #fce0ea 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 50% 110%, #f9d0de 0%, transparent 60%),
+      var(--bg);
+  }
+
+  .glow-orb {
+    position:absolute; border-radius:50%; pointer-events:none;
+    filter:blur(90px);
+  }
+  .glow-orb-1 { width:700px; height:500px; background:rgba(232,131,155,.12); top:-80px; left:50%; transform:translateX(-50%); animation:breathe 7s ease-in-out infinite; }
+  .glow-orb-2 { width:350px; height:350px; background:rgba(244,184,201,.15); top:25%; left:-100px; animation:breathe 9s 2s ease-in-out infinite reverse; }
+  .glow-orb-3 { width:300px; height:300px; background:rgba(201,148,106,.08); bottom:0; right:-80px; animation:breathe 8s 1s ease-in-out infinite; }
+  @keyframes breathe { 0%,100%{transform:scale(1) translateX(var(--tx,0))} 50%{transform:scale(1.2) translateX(var(--tx,0))} }
+  .glow-orb-1 { --tx:-50%; }
+
+  .arc {
+    position:absolute; border-radius:50%; pointer-events:none;
+    border:1px solid rgba(212,92,124,.07);
+  }
+  .arc-1 { width:520px; height:520px; top:50%; left:50%; transform:translate(-50%,-50%); animation:spin 45s linear infinite; }
+  .arc-2 { width:780px; height:780px; top:50%; left:50%; transform:translate(-50%,-50%); border-color:rgba(212,92,124,.04); animation:spin 70s linear infinite reverse; }
+  @keyframes spin { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+  /* ── PHOTO STRIP ── */
+  .photo-strip {
+    display:flex; gap:10px; align-items:flex-end;
+    margin-bottom:38px;
+    animation:rise .9s ease .3s both;
+    position:relative; z-index:2;
+  }
+  .photo-frame {
+    position:relative; flex-shrink:0; overflow:hidden;
+    transition:transform .45s cubic-bezier(.23,1,.32,1), box-shadow .45s;
+    cursor:pointer;
+    border:2px solid rgba(255,255,255,.8);
+    box-shadow:0 8px 32px rgba(212,92,124,.12);
+  }
+  .photo-frame:nth-child(1){ width:92px;  height:122px; border-radius:60px 60px 40px 60px; transform:rotate(-4deg); }
+  .photo-frame:nth-child(2){ width:110px; height:148px; border-radius:60px 60px 60px 40px; transform:rotate(-1.5deg); }
+  .photo-frame:nth-child(3){ width:124px; height:168px; border-radius:60px; transform:rotate(0deg); }
+  .photo-frame:nth-child(4){ width:110px; height:148px; border-radius:60px 60px 40px 60px; transform:rotate(1.5deg); }
+  .photo-frame:nth-child(5){ width:92px;  height:122px; border-radius:60px 60px 60px 40px; transform:rotate(4deg); }
+
+  .photo-frame:hover {
+    transform:scale(1.1) rotate(0deg) !important;
+    z-index:10;
+    box-shadow:0 22px 55px rgba(212,92,124,.3), 0 0 0 3px rgba(244,184,201,.6);
+  }
+  .photo-frame::after {
+    content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(160deg,rgba(255,255,255,.2) 0%,transparent 55%,rgba(244,184,201,.1) 100%);
+  }
+  .photo-frame img { width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in; }
+  .photo-placeholder {
+    width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#fce8ef,#f9d0de);
+    color:rgba(212,92,124,.4); font-size:22px; gap:5px;
+  }
+  .photo-placeholder span { font-size:8px; color:rgba(212,92,124,.25); letter-spacing:2px; text-transform:uppercase; }
+
+  /* ── HERO TEXT ── */
+  .eyebrow {
+    font-size:10px; letter-spacing:7px; text-transform:uppercase;
+    color:var(--pink-mid); margin-bottom:20px;
+    animation:rise .8s ease both; position:relative; z-index:2;
+    opacity:.8;
+  }
+
+  .hero-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(46px,9.5vw,100px);
+    font-style:italic; font-weight:400;
+    color:var(--text-dark); line-height:1.02;
+    animation:rise .8s ease .15s both; position:relative; z-index:2;
+    text-shadow:0 4px 30px rgba(212,92,124,.2), 0 0 80px rgba(212,92,124,.08);
+  }
+  .hero-title em { color:var(--pink-deep); font-style:normal; }
+
+  .hero-subtitle {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(17px,3vw,26px); font-style:italic;
+    color:var(--text-soft); margin-top:14px; letter-spacing:.5px;
+    animation:rise .8s ease .28s both; position:relative; z-index:2;
+  }
+
+  .divider {
+    display:flex; align-items:center; gap:14px;
+    margin:28px auto; width:min(380px,80vw);
+    position:relative; z-index:2;
+    animation:rise .8s ease .42s both;
+  }
+  .divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(212,92,124,.3),transparent); }
+  .divider-gem  {
+    width:8px; height:8px; border-radius:50%;
+    background:var(--pink-mid);
+    box-shadow:0 0 10px rgba(232,131,155,.7), 0 0 20px rgba(232,131,155,.3);
+  }
+
+  .date-block { animation:rise .8s ease .5s both; margin-bottom:44px; position:relative; z-index:2; }
+  .date-main  { font-family:'Playfair Display',serif; font-size:clamp(21px,4vw,36px); color:var(--text-dark); letter-spacing:3px; }
+  .date-sub   { font-size:11px; color:var(--text-soft); letter-spacing:5px; text-transform:uppercase; margin-top:6px; }
+
+  /* ── BUTTONS ── */
+  .btn-group {
+    display:flex; flex-wrap:wrap; gap:14px; justify-content:center;
+    animation:rise .8s ease .65s both; position:relative; z-index:2;
+  }
+  .btn {
+    padding:14px 30px; border:none; border-radius:100px;
+    font-family:'Lato',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    cursor:pointer; position:relative; overflow:hidden;
+    transition:transform .3s cubic-bezier(.23,1,.32,1), box-shadow .3s;
+    color:var(--white);
+    background:linear-gradient(135deg,#e8839b,#d45c7c);
+    box-shadow:0 6px 28px rgba(212,92,124,.3), 0 2px 8px rgba(0,0,0,.06);
+  }
+  .btn::before {
+    content:''; position:absolute; top:0; left:-120%; width:60%; height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+    transition:left .5s ease;
+  }
+  .btn:hover::before { left:160%; }
+  .btn:hover {
+    transform:translateY(-4px) scale(1.02);
+    box-shadow:0 16px 40px rgba(212,92,124,.4), 0 4px 12px rgba(0,0,0,.08);
+  }
+
+  /* ── SCROLL HINT ── */
+  .scroll-hint {
+    position:absolute; bottom:68px; z-index:2;
+    display:flex; flex-direction:column; align-items:center;
+    color:rgba(212,92,124,.4); font-size:9px; letter-spacing:4px; text-transform:uppercase;
+    animation:rise 1s ease 1.5s both; gap:10px;
+  }
+  .scroll-arrow { width:1px; height:34px; background:linear-gradient(to bottom,rgba(212,92,124,.4),transparent); animation:drip 2s ease-in-out infinite; }
+  @keyframes drip { 0%,100%{transform:scaleY(0);transform-origin:top;opacity:0} 50%{transform:scaleY(1);opacity:1} }
+
+  /* ── GALLERY / SLIDER SECTION ── */
+  #gallery {
+    position:relative; z-index:1; padding:90px 24px;
+    background:linear-gradient(180deg, var(--bg) 0%, var(--bg-mid) 50%, var(--bg) 100%);
+    overflow:hidden;
+  }
+  #gallery::before {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(232,131,155,.06) 0%, transparent 70%);
+  }
+
+  .gallery-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(26px,4.5vw,48px); font-style:italic;
+    color:var(--text-dark); text-align:center; margin-bottom:52px;
+    text-shadow:0 4px 20px rgba(212,92,124,.15);
+    position:relative; z-index:1;
+  }
+  .gallery-title span { color:var(--pink-deep); }
+
+  /* ── AUTO SLIDER ── */
+  .slider-wrap {
+    position:relative; max-width:700px; margin:0 auto;
+    border-radius:36px; overflow:hidden;
+    box-shadow:0 20px 70px rgba(212,92,124,.18), 0 4px 20px rgba(0,0,0,.06);
+    border:3px solid rgba(255,255,255,.9);
+    z-index:1;
+  }
+  .slider-track {
+    display:flex;
+    transition:transform .75s cubic-bezier(.65,0,.35,1);
+  }
+  .slide {
+    min-width:100%; position:relative;
+  }
+  .slide img {
+    width:100%; height:420px; object-fit:cover; display:block;
+    filter:brightness(.93) saturate(1.1);
+    transition:transform .75s;
+    cursor:zoom-in;
+  }
+  .slide-placeholder {
+    width:100%; height:420px;
+    background:linear-gradient(135deg,#fce8ef,#f9d0de);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:rgba(212,92,124,.4); font-size:48px; gap:14px;
+  }
+  .slide-placeholder p { font-size:11px; color:rgba(212,92,124,.3); letter-spacing:3px; text-transform:uppercase; }
+
+  /* Overlay gradient bottom */
+  .slide::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:100px;
+    background:linear-gradient(to top, rgba(253,246,249,.7), transparent);
+    pointer-events:none;
+  }
+
+  /* Dots */
+  .slider-dots {
+    display:flex; justify-content:center; gap:8px; margin-top:22px;
+    position:relative; z-index:1;
+  }
+  .dot {
+    width:8px; height:8px; border-radius:50%;
+    background:rgba(212,92,124,.25);
+    cursor:pointer; transition:background .3s, transform .3s;
+    border:none;
+  }
+  .dot.active {
+    background:var(--pink-deep);
+    transform:scale(1.35);
+    box-shadow:0 0 10px rgba(212,92,124,.5);
+  }
+
+  /* Prev/Next subtle arrows */
+  .slider-arrow {
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:40px; height:40px; border-radius:50%;
+    background:rgba(255,255,255,.85); border:1px solid rgba(212,92,124,.2);
+    color:var(--pink-deep); font-size:14px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    z-index:10; transition:background .3s, box-shadow .3s;
+    backdrop-filter:blur(8px);
+    box-shadow:0 4px 16px rgba(212,92,124,.15);
+  }
+  .slider-arrow:hover { background:rgba(255,255,255,1); box-shadow:0 6px 24px rgba(212,92,124,.3); }
+  .slider-arrow.prev { left:16px; }
+  .slider-arrow.next { right:16px; }
+
+  /* ── QUOTE SECTION ── */
+  .section-quote {
+    position:relative; z-index:1; padding:90px 24px;
+    background:var(--bg); overflow:hidden;
+  }
+  .section-quote::before {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(232,131,155,.06) 0%,transparent 70%);
+  }
+  .section-quote::after {
+    content:''; position:absolute; top:0; left:10%; right:10%; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(212,92,124,.2),transparent);
+  }
+  .section-title {
+    font-family:'Playfair Display',serif; font-size:clamp(28px,5vw,52px);
+    font-style:italic; text-align:center; margin-bottom:48px;
+    position:relative; z-index:1;
+  }
+
+  /* ── MODAL BACKDROP ── */
+  .modal-backdrop {
+    position:fixed; inset:0; z-index:1000;
+    background:rgba(253,240,245,.85); backdrop-filter:blur(18px);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .38s;
+    padding:20px;
+  }
+  .modal-backdrop.open { opacity:1; pointer-events:all; }
+
+  .modal {
+    background:var(--white);
+    border-radius:28px;
+    width:min(560px,100%); max-height:88vh; overflow-y:auto;
+    padding:50px 42px; position:relative;
+    transform:translateY(28px) scale(.97);
+    transition:transform .4s cubic-bezier(.23,1,.32,1);
+    border:1px solid rgba(212,92,124,.15);
+    box-shadow:0 24px 70px rgba(212,92,124,.18), 0 4px 20px rgba(0,0,0,.05), inset 0 1px 0 rgba(255,255,255,.9);
+    scrollbar-width:thin; scrollbar-color:rgba(212,92,124,.15) transparent;
+  }
+  .modal-backdrop.open .modal { transform:translateY(0) scale(1); }
+
+  .modal::before {
+    content:''; position:absolute; top:-40px; left:50%; transform:translateX(-50%);
+    width:300px; height:120px; border-radius:50%;
+    background:radial-gradient(ellipse,rgba(232,131,155,.12) 0%,transparent 70%);
+    pointer-events:none;
+  }
+
+  .modal-close {
+    position:absolute; top:18px; right:20px;
+    width:34px; height:34px; border-radius:50%;
+    border:1px solid rgba(212,92,124,.2); background:rgba(212,92,124,.06);
+    color:var(--pink-deep); font-size:16px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .2s, box-shadow .2s, transform .2s;
+  }
+  .modal-close:hover { background:rgba(212,92,124,.15); box-shadow:0 0 16px rgba(212,92,124,.25); transform:scale(1.1); }
+
+  /* ── IMAGE MODAL ── */
+  .image-modal-backdrop {
+    position:fixed; inset:0; z-index:1300;
+    background:rgba(30,10,18,.72); backdrop-filter:blur(10px);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .35s;
+    padding:18px;
+  }
+  .image-modal-backdrop.open { opacity:1; pointer-events:all; }
+  .image-modal-content {
+    position:relative;
+    width:min(1100px, 98vw);
+    max-height:94vh;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .image-modal-content img {
+    width:auto; height:auto;
+    max-width:100%; max-height:92vh;
+    object-fit:contain;
+    border-radius:14px;
+    box-shadow:0 28px 90px rgba(0,0,0,.45);
+    border:2px solid rgba(255,255,255,.75);
+  }
+  .image-modal-close {
+    position:absolute; top:-12px; right:-12px;
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.4);
+    background:rgba(30,10,18,.6); color:#fff;
+    font-size:18px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .modal-title    { font-family:'Playfair Display',serif; font-size:30px; font-style:italic; color:var(--text-dark); margin-bottom:5px; text-shadow:0 2px 16px rgba(212,92,124,.2); }
+  .modal-subtitle { font-size:10px; color:var(--text-soft); letter-spacing:3px; text-transform:uppercase; margin-bottom:30px; }
+
+  /* Timeline */
+  .timeline { position:relative; padding-left:30px; }
+  .timeline::before { content:''; position:absolute; left:8px; top:6px; bottom:6px; width:1px; background:linear-gradient(to bottom,rgba(212,92,124,.45),rgba(212,92,124,.06)); }
+  .tl-item { position:relative; margin-bottom:26px; }
+  .tl-dot  {
+    position:absolute; left:-30px; top:5px;
+    width:16px; height:16px; border-radius:50%;
+    background:radial-gradient(circle,var(--pink-light),var(--pink-deep));
+    box-shadow:0 0 12px rgba(212,92,124,.55), 0 0 4px rgba(212,92,124,.8);
+  }
+  .tl-time  { font-size:10px; letter-spacing:3px; color:var(--pink-deep); text-transform:uppercase; font-weight:700; margin-bottom:3px; }
+  .tl-event { font-family:'Playfair Display',serif; font-size:19px; color:var(--text-dark); font-style:italic; }
+  .tl-desc  { font-size:13px; color:var(--text-soft); line-height:1.65; margin-top:3px; }
+
+  /* Ucapan */
+  .ucapan-text {
+    font-family:'Cormorant Garamond',serif;
+    font-size:17.5px; line-height:2; font-style:italic;
+    color:var(--text-mid);
+    background:rgba(212,92,124,.04);
+    border-left:2px solid rgba(212,92,124,.25);
+    padding:22px 24px; border-radius:0 16px 16px 0;
+    margin-bottom:18px;
+  }
+  .ucapan-from { text-align:right; font-size:10px; letter-spacing:3px; color:var(--text-soft); text-transform:uppercase; margin-top:6px; }
+
+  /* ── DRESS CODE MODAL — photo only ── */
+  .outfit-photos-full {
+    display:grid; grid-template-columns:1fr 1fr; gap:14px;
+    margin-top:12px;
+  }
+  .outfit-big-card {
+    border-radius:22px; overflow:hidden;
+    box-shadow:0 8px 32px rgba(212,92,124,.15);
+    border:2px solid rgba(212,92,124,.1);
+    transition:transform .35s, box-shadow .35s;
+    position:relative;
+  }
+  .outfit-big-card:hover { transform:translateY(-4px); box-shadow:0 16px 44px rgba(212,92,124,.25); }
+  .outfit-big-card img {
+    width:100%; height:320px; object-fit:cover; display:block;
+    transition:transform .5s;
+    filter:brightness(.9) saturate(1.05);
+    cursor:zoom-in;
+  }
+  .outfit-big-card:hover img { transform:scale(1.04); }
+  .outfit-big-card-placeholder {
+    width:100%; height:320px;
+    background:linear-gradient(135deg,#fce8ef,#f9d0de);
+    display:flex; align-items:center; justify-content:center;
+    font-size:48px;
+  }
+
+  /* ── FOOTER ── */
+  #footer {
+    background:var(--bg); text-align:center;
+    padding:64px 20px; position:relative; z-index:1;
+  }
+  #footer::before {
+    content:''; position:absolute; top:0; left:15%; right:15%; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(212,92,124,.2),transparent);
+  }
+  .heart { font-size:28px; display:block; animation:heartbeat 1.6s ease-in-out infinite; }
+  @keyframes heartbeat {
+    0%,100%{ transform:scale(1); filter:drop-shadow(0 0 5px rgba(212,92,124,.5)); }
+    14%    { transform:scale(1.22); filter:drop-shadow(0 0 16px rgba(212,92,124,.9)); }
+    28%    { transform:scale(1); }
+    42%    { transform:scale(1.12); filter:drop-shadow(0 0 10px rgba(212,92,124,.7)); }
+  }
+  #footer p { color:rgba(212,92,124,.35); font-size:9px; letter-spacing:5px; margin-top:14px; text-transform:uppercase; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes rise {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .85s ease, transform .85s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  @media(max-width:560px){
+    .photo-frame:nth-child(1),.photo-frame:nth-child(5){ width:74px; height:98px; }
+    .photo-frame:nth-child(2),.photo-frame:nth-child(4){ width:88px; height:118px; }
+    .photo-frame:nth-child(3){ width:100px; height:136px; }
+    .modal { padding:38px 22px; }
+    .slide img { height:280px; }
+    .slide-placeholder { height:280px; }
+    .outfit-photos-full { grid-template-columns:1fr; }
+    .outfit-big-card img { height:260px; }
+    .outfit-big-card-placeholder { height:260px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<!-- ══════════════════════════════════════ HERO ══════════════════════════════════════ -->
+<section id="hero">
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="glow-orb glow-orb-3"></div>
+  <div class="arc arc-1"></div>
+  <div class="arc arc-2"></div>
+
+  <p class="eyebrow">You are cordially invited</p>
+
+  <div class="photo-strip">
+    <div class="photo-frame">
+      <img src="1.jpeg" alt="Foto 1" onerror="this.outerHTML='<div class=\'photo-placeholder\'>📷<span>Foto 1</span></div>'">
+    </div>
+    <div class="photo-frame">
+      <img src="2.jpeg" alt="Foto 2" onerror="this.outerHTML='<div class=\'photo-placeholder\'>📷<span>Foto 2</span></div>'">
+    </div>
+    <div class="photo-frame">
+      <img src="3.jpeg" alt="Foto 3" onerror="this.outerHTML='<div class=\'photo-placeholder\'>📷<span>Foto 3</span></div>'">
+    </div>
+    <div class="photo-frame">
+      <img src="4.jpeg" alt="Foto 4" onerror="this.outerHTML='<div class=\'photo-placeholder\'>📷<span>Foto 4</span></div>'">
+    </div>
+    <div class="photo-frame">
+      <img src="5.jpeg" alt="Foto 5" onerror="this.outerHTML='<div class=\'photo-placeholder\'>📷<span>Foto 5</span></div>'">
+    </div>
+  </div>
+
+  <h1 class="hero-title">Davina <em>Birthday</em></h1>
+  <p class="hero-subtitle">— My Favorite Person In The World —</p>
+
+  <div class="divider">
+    <span class="divider-line"></span>
+    <span class="divider-gem"></span>
+    <span class="divider-line"></span>
+  </div>
+
+  <div class="date-block">
+    <div class="date-main">Rabu, 1 April 2026</div>
+    <div class="date-sub">Pukul 18.00 WIB · Bandung</div>
+  </div>
+
+  <div class="btn-group">
+    <button class="btn" onclick="openModal('rundown')">🗓 Rundown Acara</button>
+    <button class="btn" onclick="openModal('ucapan')">💌 My Wish</button>
+    <button class="btn" onclick="openModal('outfit')">👗 Dress Code</button>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ GALLERY SLIDER ══════════════════════════════════════ -->
+<section id="gallery" class="reveal">
+  <h2 class="gallery-title">Our <span>Moments</span></h2>
+
+  <div class="slider-wrap">
+    <button class="slider-arrow prev" onclick="moveSlide(-1)">&#8592;</button>
+    <button class="slider-arrow next" onclick="moveSlide(1)">&#8594;</button>
+
+    <div class="slider-track" id="sliderTrack">
+      <div class="slide">
+        <img src="6.jpeg" alt="Moment 1" onerror="this.outerHTML='<div class=\'slide-placeholder\'>🌸<p>Foto Kita</p></div>'">
+      </div>
+      <div class="slide">
+        <img src="7.jpeg" alt="Moment 2" onerror="this.outerHTML='<div class=\'slide-placeholder\'>💕<p>Foto Kita</p></div>'">
+      </div>
+      <div class="slide">
+        <img src="8.jpeg" alt="Moment 3" onerror="this.outerHTML='<div class=\'slide-placeholder\'>✨<p>Foto Kita</p></div>'">
+      </div>
+      <div class="slide">
+        <img src="9.jpeg" alt="Moment 4" onerror="this.outerHTML='<div class=\'slide-placeholder\'>🌹<p>Foto Kita</p></div>'">
+      </div>
+      <div class="slide">
+        <img src="10.jpeg" alt="Moment 5" onerror="this.outerHTML='<div class=\'slide-placeholder\'>💖<p>Foto Kita</p></div>'">
+      </div>
+      <div class="slide">
+        <img src="11.jpeg" alt="Moment 5" onerror="this.outerHTML='<div class=\'slide-placeholder\'>💖<p>Foto Kita</p></div>'">
+      </div>
+    </div>
+  </div>
+
+  <div class="slider-dots" id="sliderDots"></div>
+</section>
+
+<!-- ══════════════════════════════════════ QUOTE ══════════════════════════════════════ -->
+<section class="section-quote reveal">
+  <h2 class="section-title" style="color:var(--pink-deep)">Untukmu, Sayang</h2>
+  <div style="max-width:620px;margin:0 auto;text-align:center;position:relative;z-index:1">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(17px,3vw,24px);font-style:italic;line-height:2.05;color:var(--text-mid)">
+      "Di antara semua bintang yang bersinar malam ini,<br>
+      kamu adalah yang paling terang di hidupku.<br>
+      Selamat ulang tahun, cintaku —<br>
+      semoga setiap hari seindah senyummu."
+    </p>
+    <div class="divider" style="margin-top:30px">
+      <span class="divider-line"></span>
+      <span style="color:var(--pink-mid);font-size:18px;text-shadow:0 0 10px rgba(232,131,155,.6)">♥</span>
+      <span class="divider-line"></span>
+    </div>
+    <p style="color:var(--text-soft);font-size:9px;letter-spacing:5px;text-transform:uppercase;margin-top:14px">With all my love</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ FOOTER ══════════════════════════════════════ -->
+<footer id="footer">
+  <span class="heart">💕</span>
+  <p>Made With Love · For The Most Beautiful Person</p>
+</footer>
+
+<!-- ══════════════════════════════════════ MODALS ══════════════════════════════════════ -->
+
+<!-- RUNDOWN -->
+<div class="modal-backdrop" id="modal-rundown">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('rundown')">✕</button>
+    <div class="modal-title">Rundown Acara</div>
+    <div class="modal-subtitle">🗓 Rabu, 1 April 2026</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">16.00 — 16.30</div>
+        <div class="tl-event">Guest Arrival</div>
+        <div class="tl-desc">Kita ketemu dikampus yaa soalnya sama-sama ada kelas</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">16.30 — 16.50</div>
+        <div class="tl-event">Otw Braga</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">16.50 — 17.40</div>
+        <div class="tl-event">Photobooth At Braga</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">17.40 — 18.00</div>
+        <div class="tl-event">Otw Mojo Dining</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">18.00 — 19.00</div>
+        <div class="tl-event">Dinner</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">19.00 — 20.30</div>
+        <div class="tl-event">Yapping</div>
+        <div class="tl-desc">Kita ceritaa ceritaaa yeayyy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MY WISH -->
+<div class="modal-backdrop" id="modal-ucapan">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('ucapan')">✕</button>
+    <div class="modal-title">My Wish</div>
+    <div class="modal-subtitle">💌 From the heart</div>
+    <div class="ucapan-text">
+      Aloo sayanggg, selamat bertambah usiaa yaa semoga di umur yang baru ini kamu selalu diberikan kesehatan, kebahagiaan, dan kesuksesan dalam segala hal yang kamu lakukan.
+      Semoga setiap langkah kamu dipenuhi dengan keberuntungan dan cinta. Teruslah menjadi pribadi yang inspiratif, penuh semangat, dan selalu membawa keceriaan bagi orang-orang di sekitar kamu terutama akuuu.
+      Semoga semuaa impian-impian kamu yang indah bisa terwujud satu per satu, dan semoga kita bisa terus berbagi momen-momen bahagia sama aku di tahun-tahun mendatang.
+      Semoga semuaa harapan dan doa baik yang kamu panjatkan hari ini kembali ke kamu dengan berlipat ganda. Ingatlah bahwa kamu selalu dicintai dan dihargai, ga cuma hari ini tetapi setiap hari.
+      <br><br>
+      I love you more than words could ever say. Happy Birthday, my everything. 🌹
+    </div>
+    <div class="ucapan-from">— With endless love ♥</div>
+  </div>
+</div>
+
+<!-- DRESS CODE — foto aku & dia saja -->
+<div class="modal-backdrop" id="modal-outfit">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('outfit')">✕</button>
+    <div class="modal-title">Dress Code</div>
+    <div class="modal-subtitle" style="margin-bottom:18px">👗 Black on Black - Apapun yang penting itemm</div>
+    <div class="outfit-photos-full">
+      <div class="outfit-big-card">
+        <img src="ot1.jpg" alt="Outfit Dia"
+             onerror="this.outerHTML='<div class=\'outfit-big-card-placeholder\'>🖤</div>'">
+      </div>
+      <div class="outfit-big-card">
+        <img src="ot2.png" alt="Outfit Aku"
+             onerror="this.outerHTML='<div class=\'outfit-big-card-placeholder\'>🖤</div>'">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE VIEWER -->
+<div class="image-modal-backdrop" id="imageModal">
+  <div class="image-modal-content">
+    <button class="image-modal-close" onclick="closeImageModal()">✕</button>
+    <img id="imageModalImg" src="" alt="Preview gambar">
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ SCRIPT ══════════════════════════════════════ -->
+<script>
+// ── MODAL ──
+function openModal(id) {
+  document.getElementById('modal-' + id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById('modal-' + id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-backdrop').forEach(el => {
+  el.addEventListener('click', function(e) {
+    if (e.target === this) closeModal(this.id.replace('modal-', ''));
+  });
+});
+
+// ── IMAGE MODAL ──
+function openImageModal(src, alt) {
+  const modal = document.getElementById('imageModal');
+  const img = document.getElementById('imageModalImg');
+  img.src = src;
+  img.alt = alt || 'Preview gambar';
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeImageModal() {
+  const modal = document.getElementById('imageModal');
+  modal.classList.remove('open');
+  document.getElementById('imageModalImg').src = '';
+
+  const modalStillOpen = document.querySelector('.modal-backdrop.open');
+  if (!modalStillOpen) document.body.style.overflow = '';
+}
+
+document.querySelectorAll('img').forEach(img => {
+  if (img.id === 'imageModalImg') return;
+  img.addEventListener('click', () => openImageModal(img.src, img.alt));
+});
+
+document.getElementById('imageModal').addEventListener('click', function(e) {
+  if (e.target === this) closeImageModal();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && document.getElementById('imageModal').classList.contains('open')) {
+    closeImageModal();
+  }
+});
+
+// ── AUTO SLIDER ──
+(function(){
+  const track = document.getElementById('sliderTrack');
+  const dotsWrap = document.getElementById('sliderDots');
+  const slides = track.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+  let timer;
+
+  // Build dots
+  slides.forEach((_,i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Slide ' + (i+1));
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  });
+
+  function getDots() { return dotsWrap.querySelectorAll('.dot'); }
+
+  function goTo(idx) {
+    current = (idx + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    getDots().forEach((d,i) => d.classList.toggle('active', i === current));
+    resetTimer();
+  }
+
+  window.moveSlide = function(dir) { goTo(current + dir); };
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 3500);
+  }
+
+  resetTimer();
+})();
+
+// ── PETALS ──
+(function(){
+  const container = document.getElementById('particles');
+  const colors = ['rgba(244,184,201,.55)','rgba(232,131,155,.45)','rgba(255,255,255,.65)','rgba(248,220,230,.6)','rgba(201,148,106,.3)'];
+  const shapes = ['50% 0 50% 0','50% 50% 0 50%','50%','50% 0 50% 50%'];
+
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const s = 5 + Math.random() * 8;
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${s}px; height:${s * 1.4}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${11 + Math.random()*13}s;
+      animation-delay:${Math.random()*14}s;
+      border-radius:${shapes[Math.floor(Math.random()*shapes.length)]};
+      filter:blur(${Math.random()>.6 ? '1px' : '0'});
+    `;
+    container.appendChild(p);
+  }
+
+  // Dust particles
+  for (let i = 0; i < 20; i++) {
+    const d = document.createElement('div');
+    const s = 1.5 + Math.random() * 2.5;
+    const dur = 5 + Math.random() * 7;
+    const delay = Math.random() * 10;
+    const tx = (Math.random()-.5)*18;
+    const ty = 15 + Math.random()*22;
+    d.style.cssText = `
+      position:absolute;
+      left:${Math.random()*100}%; top:${10 + Math.random()*80}%;
+      width:${s}px; height:${s}px; border-radius:50%;
+      background:rgba(212,92,124,${.18 + Math.random()*.35});
+      box-shadow:0 0 ${s*6}px rgba(212,92,124,.4);
+      animation:dust-float-${i} ${dur}s ease-in-out ${delay}s infinite alternate;
+      pointer-events:none;
+    `;
+    container.appendChild(d);
+
+    const kf = document.createElement('style');
+    kf.textContent = `@keyframes dust-float-${i} { from{transform:translateY(0) translateX(0);opacity:.15} to{transform:translateY(-${ty}px) translateX(${tx}px);opacity:.7} }`;
+    document.head.appendChild(kf);
+  }
+})();
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
